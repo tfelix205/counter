@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <style>
+        body {
+            margin: 20%;
+            justify-content: center;
+            justify-items: center;
+            background-color: rgb(149, 199, 233);
+            
+        
+        }
+        h1 {
+            color: red;
+            
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            
+        }
+        div > button {
+            margin: 3px;
+            border-radius: 10px;
+        }
+    </style>
+    <script>
+        let counter = 0;
+        let start = null;
+        function count() {
+             start =  setInterval(()=>{
+                counter++
+                document.querySelector('h1').innerHTML = counter;
+                if (counter % 10 === 0 ) {
+                    alert(`the counter is ${counter}`)
+
+                }
+            },500)
+            
+        }
+
+        function stop() {
+            clearInterval(start);
+            start = null
+        }
+
+        function reset() {
+            counter = 0;
+            document.querySelector('h1').innerHTML = counter;
+            clearInterval(start);
+            start = null
+        }
+
+    </script>
+</head>
+<body>
+    <h1>0</h1>
+    <div>
+    <button onclick="count()">click here</button>
+    <button onclick="stop()">pause</button>
+    <button onclick="reset()" >reset</button>
+    </div>
+</body>
+</html>
